@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Баригддаггүй товч 😜</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            font-family: Arial;
+        }
+
+        #btn {
+            position: absolute;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #ff4b5c;
+            color: white;
+        }
+
+        #message {
+            position: absolute;
+            top: 40%;
+            width: 100%;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<button id="btn" onclick="moveButton()">Намайг барь 😆</button>
+<div id="message"></div>
+
+<script>
+    let count = 0;
+
+    function moveButton() {
+        count++;
+
+        if (count < 4) {
+            let x = Math.random() * (window.innerWidth - 120);
+            let y = Math.random() * (window.innerHeight - 60);
+
+            document.getElementById("btn").style.left = x + "px";
+            document.getElementById("btn").style.top = y + "px";
+        } else {
+            document.getElementById("btn").style.display = "none";
+            document.getElementById("message").innerText = "Чи хөөрхөн шүү ";
+        }
+    }
+
+    // Эхний байрлал
+    moveButton();
+</script>
+
+</body>
+</html>
