@@ -1,64 +1,112 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="mn">
 <head>
-    <title>Баригддаггүй товч 😜</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            overflow: hidden;
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
-            font-family: Arial;
-        }
+<meta charset="UTF-8">
+<title>🌹 Эмэгтэйчүүдийн баярын мэнд 🌹</title>
 
-        #btn {
-            position: absolute;
-            padding: 15px 25px;
-            font-size: 18px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            background-color: #ff4b5c;
-            color: white;
-        }
+<style>
 
-        #message {
-            position: absolute;
-            top: 40%;
-            width: 100%;
-            text-align: center;
-            font-size: 28px;
-            font-weight: bold;
-            color: white;
-        }
-    </style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:sans-serif;
+overflow:hidden;
+text-align:center;
+}
+
+.container{
+position:relative;
+z-index:2;
+}
+
+.rose{
+font-size:120px;
+cursor:pointer;
+transition:transform 0.5s;
+}
+
+.rose:hover{
+transform:scale(1.1);
+}
+
+.message{
+display:none;
+margin-top:20px;
+background:white;
+padding:30px;
+border-radius:20px;
+font-size:22px;
+color:#d6336c;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.falling{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
 </head>
 
 <body>
 
-<button id="btn" onclick="moveButton()">Намайг барь 😆</button>
-<div id="message"></div>
+<div class="container">
+
+<h2>🌹 Сарнайг дарж дэлбээлгээрэй 🌹</h2>
+
+<div class="rose" onclick="bloom()">🌹</div>
+
+<div class="message" id="msg">
+💐 Олон улсын эмэгтэйчүүдийн баярын мэнд хүргэе 💐<br><br>
+</div>
+
+</div>
 
 <script>
-    let count = 0;
 
-    function moveButton() {
-        count++;
+function bloom(){
 
-        if (count < 4) {
-            let x = Math.random() * (window.innerWidth - 120);
-            let y = Math.random() * (window.innerHeight - 60);
+document.querySelector(".rose").innerHTML="🌸"
+document.getElementById("msg").style.display="block"
 
-            document.getElementById("btn").style.left = x + "px";
-            document.getElementById("btn").style.top = y + "px";
-        } else {
-            document.getElementById("btn").style.display = "none";
-            document.getElementById("message").innerText = "Чи хөөрхөн шүү ";
-        }
-    }
+for(let i=0;i<80;i++){
 
-    // Эхний байрлал
-    moveButton();
+let f=document.createElement("div")
+
+f.className="falling"
+
+let items=["🌹","🌸","💖","✨"]
+
+f.innerHTML=items[Math.floor(Math.random()*items.length)]
+
+f.style.left=Math.random()*100+"vw"
+
+f.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(f)
+
+}
+
+}
+
 </script>
 
 </body>
